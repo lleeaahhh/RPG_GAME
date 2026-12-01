@@ -2,7 +2,6 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.util.ArrayList;
-
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -10,13 +9,28 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
+private SaveFile saveFile;
+SaveFile saveFile = new SaveFile("save.txt");
 
+public void createFile() {
+    try{
+        if(saveFile.createNewFile()){
+            System.out.println("File created: " + saveFile.getName());
+        } else {
+            System.out.println("File already exists.");
+        }
+
+    }
+    catch(IoException e){
+       System.out.println("An error occurred.");
+        e.printStackTrace();
+    }
+}
 public class Game extends JFrame {
 
 
     private ArrayList<Character> characters;
-
-
+   
     public Game() {
         setTitle("Last Chance");
         setSize(1000, 750);
@@ -101,6 +115,26 @@ public class Game extends JFrame {
                 );
         }
     }
+
+   public void writeFile(String data) {
+        try {
+         FileWriter = new FileWriter("saveFile");
+            saveFile.write(data);
+            if(win){
+                writer.write("You won the game! \n");
+                SYSTEM.out.println("You won the game! \n");
+            };
+    }
+
+    public String readFile() {
+        try {
+            return saveFile.read();
+        } catch (IOException e) {
+            System.out.println("An error occurred while reading the file.");
+            e.printStackTrace();
+            return null;
+        }
+   }
 
     private void showLevel(GameLevel level) {
         setContentPane(level);
